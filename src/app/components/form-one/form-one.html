@@ -4,7 +4,7 @@
 
 <form [formGroup]="profileForm" (ngSubmit)="submit()">
     <!-- ngSubmit serve per gestire il submit del form -->
-     
+
     <div>
     <label for="name">Nome: </label>
     <input type="text" id="name" formControlName="name">
@@ -31,7 +31,18 @@
         </div>
     </div>
 
-     <button type="submit">Invia</button>
+    <div formArrayName="aliases">
+        <h3>Aliases: </h3>
+        <button (click)="addAlias()">+</button>
+    @for (alias of getAliases().controls; track alias; let i = $index) {
+        <div>
+            <label for="aliases-{{i}}">Alias: </label>
+            <input type="text" id="aliases-{{i}}" [formControlName]="i">
+            <button (click)="removeAlias(i)">-</button>
+        </div>
+    }
+   </div>
+     <button type="submit" [disabled]="profileForm.invalid">Invia</button>
 </form>
  <!-- <button (click)="look()">Dai un'occhiata</button> -->
  

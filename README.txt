@@ -15,3 +15,6 @@ ng g c /components/FormTwo - componente form-two dentro la cartella components
 
 Guida di Angular per le (reactive) forms: https://angular.dev/guide/forms/reactive-forms
 *Controllare che l'estensione Angular Lenguage Service sia installata su Visual Code Studio*
+
+Template driven forms: https://angular.dev/guide/forms/template-driven-forms
+
