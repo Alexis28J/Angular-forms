@@ -1,0 +1,37 @@
+<!-- <input id="name" type="text" [formControl] = "name"> -->
+<!-- Per usare [formControl], non dimenticare di importare ReactiveFormControl su form-one.ts -->
+ <!-- mette id non è strettamente necessario -->
+
+<form [formGroup]="profileForm" (ngSubmit)="submit()">
+    <!-- ngSubmit serve per gestire il submit del form -->
+     
+    <div>
+    <label for="name">Nome: </label>
+    <input type="text" id="name" formControlName="name">
+    </div>
+
+    <div>
+        <label for="surname">Cognome: </label>
+        <input type="text" id="surname" formControlName="surname">
+    </div>
+
+    <div formGroupName="adress">
+        <h3>Indirizzo: </h3>
+        <div>
+            <label for="city">Città: </label>
+            <input type="text" id="city" formControlName="city">
+        </div>
+        <div>
+            <label for="street">Strada: </label>
+            <input type="text" id="street" formControlName="street">
+        </div>
+        <div>
+            <label for="number">Numero: </label>
+            <input type="number" id="number" formControlName="number">
+        </div>
+    </div>
+
+     <button type="submit">Invia</button>
+</form>
+ <!-- <button (click)="look()">Dai un'occhiata</button> -->
+ 
