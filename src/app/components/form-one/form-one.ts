@@ -33,7 +33,8 @@ export class FormOne {
   aliases: this.fb.array([
     this.fb.control(''),  //creo un form array che contiene dei form control, in questo caso è un array di stringhe
     this.fb.control('')  //.control è un metodo del form builder che crea un form control, in questo caso è un form control di tipo stringa
-  ])
+  ]),
+  children: this.fb.array([]),
  })
 
 
@@ -63,8 +64,23 @@ addAlias() {
 removeAlias(index: number) {
    this.getAliases().removeAt(index);
    //console.log(index, this.getAliases().controls);
-   
 }
 
+  getChildren() {
+    return this.profileForm.get('children') as FormArray; 
+  }
+
+  addChild() {
+    const group = this.fb.group({
+      name: [''],
+      surname: [''],
+      age:[0]
+    })
+    this.getChildren().push(group);
+  }
+
+  removeChild(index: number) {
+    this.getChildren().removeAt(index);
+  }
 
 }

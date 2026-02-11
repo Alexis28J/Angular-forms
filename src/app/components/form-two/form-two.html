@@ -1,4 +1,21 @@
-<input type="text" id="name" [(ngModel)] = "name">
+<!-- <input type="text" id="name" [(ngModel)] = "name">
 
 <button (click)="look()">Dai una occhiata</button>
-<button (click)="changeName()">Trasformazione</button>
+<button (click)="changeName()">Trasformazione</button> -->
+
+<form (ngSubmit)="submit()">
+    <div>
+        <label for="name">Nome:</label>
+        <input type="text" id="name" name="name" [(ngModel)]="name">
+    </div>
+    <div>
+        <label for="surname">Cognome:</label>
+        <input type="text" id="surname" name="surname" [(ngModel)]="surname">
+    </div>
+    <div>
+        <label for="age">Età:</label>
+        <input type="number" id="age" name="age" [(ngModel)]="age">
+    </div>
+    <button type="submit">Submit
+    </button>
+</form>

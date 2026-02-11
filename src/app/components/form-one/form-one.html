@@ -42,6 +42,30 @@
         </div>
     }
    </div>
+   
+       <div formArrayName="children">
+        <h3>Figli:</h3>
+        <button (click)="addChild()">+</button>
+        @for (child of getChildren().controls; track child; let i = $index) {
+        <div [formGroupName]="i">
+            <div>
+                <label for="name">Nome:</label>
+                <input type="text" id="name" formControlName="name">
+            </div>
+            <div>
+                <label for="surname">Cognome:</label>
+                <input type="text" id="surname" formControlName="surname">
+            </div>
+            <div>
+                <label for="age">Età:</label>
+                <input type="number" id="age" formControlName="age">
+            </div>
+
+            <button (click)="removeChild(i)">-</button>
+        </div>
+        }
+    </div>
+
      <button type="submit" [disabled]="profileForm.invalid">Invia</button>
 </form>
  <!-- <button (click)="look()">Dai un'occhiata</button> -->

@@ -10,6 +10,8 @@ import { FormsModule } from '@angular/forms';
 export class FormTwo {
 
   name: string = 'Paperino';
+  surname: string = 'Paperoga';
+  age: number = 88;
 
   look() {
    console.log(this.name);
@@ -18,4 +20,9 @@ export class FormTwo {
   changeName(){
     this.name = 'Paperinik';
   }
+
+    submit() {
+    console.log(this.name, this.surname, this.age)
+  }
+
 }
